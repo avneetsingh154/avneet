@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-100: #ffccd5;
+  --color-brand-500: #dc2626; /* Blood Red */
+  --color-brand-900: #7f1d1d; /* Deep Crimson */
+  --color-dark-100: #262626;
+  --color-dark-400: #171717;
+  --color-dark-900: #0a0a0a; /* Almost Black ink */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    /* Base is Light Mode: light gray bg, dark gray text */
+    @apply bg-gray-50 text-gray-900 antialiased overflow-x-hidden selection:bg-brand-500 selection:text-white font-sans transition-colors duration-500;
+  }
+  
+  /* Dark Mode core body override */
+  html.dark body {
+    @apply bg-dark-900 text-gray-200 transition-colors duration-500;
+  }
+}
+
+/* Light Mode Mesh Background */
+.bg-mesh {
+  background-color: #f9fafb; /* Off-white */
+  background-image: radial-gradient(circle at center bottom, rgba(220, 38, 38, 0.1) 0%, transparent 60%);
+  transition: background-color 0.5s ease;
+}
+
+/* Custom dark anime background for the premium Samurai feel */
+.dark .bg-mesh {
+  background-color: #000000 !important; /* Absolute pure black void */
+  /* Intense, sharp, and very dim anime-style crimson aura from the exact bottom */
+  background-image: radial-gradient(circle at center bottom, rgba(100, 0, 0, 0.2) 0%, #000000 40%) !important;
+}
+
+/* Light Mode Glass Panel */
+.glass-panel {
+  @apply bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] text-gray-900 transition-all duration-300;
+}
+
+/* Dark Mode Glass Panel */
+.dark .glass-panel {
+  @apply bg-black/80 backdrop-blur-xl border border-red-900/40 rounded-2xl shadow-[0_0_40px_rgba(150,0,0,0.1)] text-gray-200 transition-all duration-300;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-200 dark:bg-[#08080a] transition-colors;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-[#333] rounded transition-colors;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-[#555] transition-colors;
+}
